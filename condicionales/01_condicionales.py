@@ -53,7 +53,36 @@ def area_figura(figura, datos):
     elif figura == "circulo":
         area = math.pi * datos[0] ** 2
     return area
-        
+
 print(area_figura("rectangulo", (4, 5)))
 print(area_figura("triangulo", (4, 5)))
 print(area_figura("circulo", (3,)))
+
+
+# 40. Escribe un programa en Python que utilice condicionales para determinar el monto final de una compra en una tienda en línea, después de aplicar un descuento. El programa debe:
+# a. Solicitar al usuario el precio original de un artículo.
+# b. Preguntar si tiene un cupón de descuento (respuesta sí o no).
+# c. Si la respuesta es sí, solicitar el valor del cupón de descuento.
+# d. Aplicar el descuento al precio original, siempre que el valor del cupón sea válido (mayor a cero).
+# e. Mostrar el precio final de la compra, considerando o no el descuento.
+# f. Usar estructuras de control de flujo (if, elif, else) para llevar a cabo las acciones.
+
+precio = float(input("Precio original del artículo: "))
+# strip() quita espacios y lower() pasa a minúsculas, así vale "Si", " sí ", "NO"...
+tiene_cupon = input("¿Tienes cupón de descuento? (si/no): ").strip().lower()
+
+if tiene_cupon == "si" or tiene_cupon == "sí":
+    cupon = float(input("Valor del cupón: "))
+    if cupon > 0:
+        # max() evita que el precio salga negativo si el cupón vale más que el artículo
+        precio_final = max(precio - cupon, 0)
+    else:
+        print("Cupón no válido, no se aplica descuento.")
+        precio_final = precio
+elif tiene_cupon == "no":
+    precio_final = precio
+else:
+    print("Respuesta no reconocida, no se aplica descuento.")
+    precio_final = precio
+
+print("Precio final:", round(precio_final, 2), "€")
